@@ -1,0 +1,11 @@
+# Never apply line-ending conversion to binary assets — it corrupts them.
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ico binary
+
+# Normalise line endings for text
+*.html text eol=lf
+*.md   text eol=lf

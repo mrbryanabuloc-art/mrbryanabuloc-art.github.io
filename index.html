@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bryan Abuloc — Educator &amp; Curriculum Designer</title>
+<meta name="description" content="Portfolio of Bryan Jerry C. Abuloc — licensed teacher with classroom experience across Physical Education, high school science, and early childhood education. Curriculum design, literacy programs, and visual design work.">
+<meta name="author" content="Bryan Jerry C. Abuloc">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Bryan Abuloc — Educator &amp; Curriculum Designer">
+<meta property="og:description" content="Licensed teacher with classroom experience across Physical Education, high school science, and early childhood education. Curriculum design, literacy programs, and visual design work.">
+<meta property="og:image" content="images/headshot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bryan Abuloc — Educator &amp; Curriculum Designer">
+<meta name="twitter:description" content="Licensed teacher with classroom experience across Physical Education, high school science, and early childhood education.">
+<meta name="twitter:image" content="images/headshot.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314161a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='bold' fill='%23c9a24c' text-anchor='middle'%3EBA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14161a;
+    --bg-alt:#191c22;
+    --card:#1e222a;
+    --card-hover:#242935;
+    --border:rgba(255,255,255,0.08);
+    --border-strong:rgba(255,255,255,0.14);
+    --navy:#2c4a6e;
+    --navy-bright:#4d7aa8;
+    --gold:#c9a24c;
+    --gold-soft:#e0c581;
+    --text:#e9e7e2;
+    --text-muted:#a3aab3;
+    --text-dim:#6d7480;
+    --radius:2px;
+    --sidebar-w:296px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Lora', serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.mono{font-family:'Space Grotesk', sans-serif;}
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* visible keyboard focus everywhere */
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+    border-radius:var(--radius);
+  }
+
+  .skip-link{
+    position:absolute;left:-9999px;top:0;z-index:400;
+    background:var(--gold);color:#161310;
+    font-family:'IBM Plex Mono', monospace;font-size:0.8rem;
+    padding:12px 20px;
+  }
+  .skip-link:focus{left:0;}
+
+  .grid-texture{
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:42px 42px;
+  }
+
+  /* ============ LAYOUT: FIXED SIDEBAR + CONTENT ============ */
+  .layout{display:flex;min-height:100vh;}
+
+  .sidebar{
+    width:var(--sidebar-w);
+    flex-shrink:0;
+    position:fixed;
+    top:0;left:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:44px 30px 30px;
+    background:var(--bg-alt);
+    border-right:1px solid var(--border);
+    overflow-y:auto;
+    z-index:200;
+  }
+  .side-avatar{
+    position:relative;
+    width:92px;height:92px;
+    border-radius:50%;
+    overflow:hidden;
+    border:1px solid var(--border-strong);
+    background:linear-gradient(160deg, var(--card), var(--bg-alt));
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .side-avatar .fill-img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 32%;
+    display:none;
+  }
+  .side-avatar.has-img .fill-img{display:block;}
+  .side-avatar.has-img .ph-fallback{display:none;}
+  .side-avatar .ph-fallback{color:var(--text-dim);}
+  .side-avatar svg{width:26px;height:26px;opacity:0.6;}
+
+  .side-name{font-size:1.15rem;font-weight:600;letter-spacing:-0.01em;margin-bottom:6px;}
+  .side-role{color:var(--gold-soft);}
+
+  .side-nav{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    margin-top:44px;
+  }
+  .side-link{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    padding:9px 0;
+    border-left:2px solid transparent;
+    padding-left:14px;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .side-link:hover{color:var(--text-muted);}
+  .side-link.active{color:var(--gold-soft);border-left-color:var(--gold);}
+
+  .side-bottom{margin-top:40px;}
+  .side-bottom .btn{width:100%;justify-content:center;margin-bottom:22px;}
+  .side-socials{display:flex;flex-direction:column;gap:10px;}
+  .side-socials a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    color:var(--text-dim);
+    display:flex;align-items:center;gap:8px;
+    transition:color .2s ease;
+  }
+  .side-socials a:hover{color:var(--gold-soft);}
+  .side-socials a::before{content:'\2192';color:var(--gold);}
+
+  .side-toggle{
+    display:none;
+    position:fixed;top:16px;right:16px;
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--card);
+    border:1px solid var(--border-strong);
+    color:var(--text);
+    font-size:1.2rem;
+    z-index:300;
+    cursor:pointer;
+  }
+
+  .content{
+    margin-left:var(--sidebar-w);
+    flex:1;
+    min-width:0;
+  }
+
+  .wrap{max-width:900px;margin:0 auto;padding:0 48px;}
+
+  section{
+    position:relative;
+    padding:110px 0 90px;
+    border-bottom:1px solid var(--border);
+  }
+  .section-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--gold-soft);margin-bottom:22px;
+  }
+  .section-tag::before{content:'';width:22px;height:1px;background:var(--gold);}
+  .section-title{
+    font-size:clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight:600;
+    max-width:640px;
+    margin-bottom:18px;
+    letter-spacing:-0.01em;
+  }
+  .section-sub{color:var(--text-muted);max-width:560px;font-size:1.02rem;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ============ INTRO ============ */
+  #intro{
+    min-height:78vh;
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+    position:relative;
+    overflow:hidden;
+    padding:140px 0 70px;
+  }
+  #intro::after{
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 14%, rgba(201,162,76,0.10), transparent 45%),
+               radial-gradient(circle at 8% 90%, rgba(77,122,168,0.14), transparent 50%);
+    pointer-events:none;
+  }
+  .intro-inner{position:relative;z-index:2;}
+  .intro-eyebrow{
+    color:var(--gold-soft);margin-bottom:24px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .intro-eyebrow::before{content:'';width:34px;height:1px;background:var(--gold);}
+  #intro h1{
+    font-size:clamp(2.1rem, 4vw, 3.3rem);
+    font-weight:600;line-height:1.14;letter-spacing:-0.015em;
+    max-width:720px;
+  }
+  .intro-sub{
+    font-family:'Lora', serif;font-style:italic;
+    font-size:clamp(1rem, 1.4vw, 1.2rem);
+    color:var(--text-muted);max-width:580px;margin-top:24px;
+  }
+  .intro-ctas{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;font-size:0.8rem;
+    letter-spacing:0.08em;text-transform:uppercase;
+    padding:15px 28px;border-radius:var(--radius);
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--gold);color:#161310;}
+  .btn-primary:hover{background:var(--gold-soft);transform:translateY(-2px);}
+  .btn-outline{border-color:var(--border-strong);color:var(--text);}
+  .btn-outline:hover{border-color:var(--navy-bright);color:var(--navy-bright);transform:translateY(-2px);}
+
+  /* ============ JOURNEY TIMELINE ============ */
+  .timeline{position:relative;margin-top:54px;padding-left:34px;}
+  .timeline::before{
+    content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(to bottom, var(--gold), var(--border) 85%);
+  }
+  .tl-item{position:relative;padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute;left:-34px;top:4px;
+    width:11px;height:11px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--gold);
+  }
+  .tl-item.future .tl-dot{border-color:var(--navy-bright);background:var(--bg);}
+  .tl-tag{color:var(--gold-soft);margin-bottom:8px;display:block;}
+  .tl-item.future .tl-tag{color:var(--navy-bright);}
+  .tl-item h3{font-size:1.1rem;font-weight:600;margin-bottom:8px;}
+  .tl-item p{color:var(--text-muted);font-size:0.96rem;max-width:600px;}
+
+  /* ============ ABOUT ============ */
+  .about-grid{display:grid;grid-template-columns:200px 1fr;gap:56px;margin-top:50px;}
+  .stat-block{margin-bottom:28px;}
+  .stat-block strong{
+    display:block;font-family:'Space Grotesk', sans-serif;
+    font-size:1.5rem;font-weight:600;color:var(--gold-soft);
+  }
+  .stat-block span{color:var(--text-dim);font-size:0.85rem;}
+  .about-copy p{color:var(--text-muted);font-size:1.03rem;max-width:620px;}
+  .about-copy p + p{margin-top:20px;}
+
+  /* ============ COMPETENCIES ============ */
+  .comp-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:1px;
+    margin-top:50px;
+    border:1px solid var(--border);
+    background:var(--border);
+  }
+  .comp-card{background:var(--card);padding:32px 30px;transition:background .25s ease;}
+  .comp-card:hover{background:var(--card-hover);}
+  .comp-tag{
+    color:var(--gold-soft);margin-bottom:18px;display:inline-block;
+    border:1px solid rgba(201,162,76,0.35);padding:4px 10px;border-radius:var(--radius);
+  }
+  .comp-card h3{font-size:1.08rem;font-weight:600;margin-bottom:10px;}
+  .comp-card p{color:var(--text-muted);font-size:0.94rem;}
+
+  /* ============ PORTFOLIO ============ */
+  .proj-grid{display:grid;grid-template-columns:repeat(2, 1fr);gap:26px;margin-top:50px;}
+  .proj-card{
+    border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+    background:var(--card);transition:border-color .25s ease, transform .25s ease;
+  }
+  .proj-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+  .proj-thumb{
+    position:relative;aspect-ratio:16/11;
+    background:repeating-linear-gradient(135deg, var(--bg-alt), var(--bg-alt) 12px, #1f232b 12px, #1f232b 24px);
+    color:var(--text-dim);border-bottom:1px solid var(--border);overflow:hidden;
+  }
+  .proj-thumb svg{width:30px;height:30px;opacity:0.55;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;}
+  .slide.active{display:flex;}
+  .slide .fill-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;}
+  .slide.has-img .fill-img{display:block;}
+  .slide.has-img .ph-fallback{display:none;}
+  .slide .ph-fallback{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .slide .ph-fallback .label{font-size:0.64rem;line-height:1.5;}
+  .slide-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:28px;height:28px;border-radius:50%;
+    background:rgba(20,22,26,0.72);border:1px solid var(--border-strong);
+    color:var(--text);display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk', sans-serif;font-size:0.95rem;line-height:1;
+    cursor:pointer;z-index:5;transition:border-color .2s ease, color .2s ease;
+  }
+  .slide-nav:hover{border-color:var(--gold);color:var(--gold-soft);}
+  .slide-prev{left:8px;}
+  .slide-next{right:8px;}
+  .slide-dots{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:5;}
+  .slide-dots .dot{width:10px;height:10px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,0.32);cursor:pointer;transition:background .2s ease, transform .2s ease;}
+  .slide-dots .dot.active{background:var(--gold);transform:scale(1.35);}
+  .proj-body{padding:22px;}
+  .proj-tag{color:var(--navy-bright);margin-bottom:10px;display:block;}
+  .proj-card h3{font-size:1.03rem;font-weight:600;margin-bottom:10px;}
+  .proj-card p{color:var(--text-muted);font-size:0.92rem;}
+
+  /* TEMPORARY — remove each .todo-note once you've written the real description */
+  .todo-note{
+    display:block;
+    border:1px dashed #d98c8c;
+    border-radius:var(--radius);
+    background:rgba(217,140,140,0.07);
+    color:#e0a5a5 !important;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem !important;
+    line-height:1.6;
+    padding:12px 14px;
+  }
+  .todo-note::before{content:'WRITE THIS \2192\00a0';color:#d98c8c;font-weight:500;}
+
+  /* ============ CONTACT ============ */
+  .field{margin-bottom:18px;}
+  .field label{display:block;margin-bottom:8px;color:var(--text-dim);}
+  .field input, .field textarea{
+    width:100%;background:var(--card);border:1px solid var(--border-strong);
+    border-radius:var(--radius);padding:13px 15px;color:var(--text);
+    font-family:'Lora', serif;font-size:0.98rem;
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+  .field textarea{min-height:130px;resize:vertical;}
+  #contact-form{max-width:560px;margin-top:50px;}
+  #sent-note{display:none;color:var(--gold-soft);font-family:'IBM Plex Mono', monospace;font-size:0.82rem;margin-top:14px;}
+
+  footer{
+    padding:38px 0 60px;color:var(--text-dim);
+    font-family:'IBM Plex Mono', monospace;font-size:0.78rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  }
+  footer a:hover{color:var(--gold-soft);}
+
+  @media (max-width: 980px){
+    .sidebar{
+      transform:translateX(-100%);
+      transition:transform .3s ease;
+      width:280px;
+    }
+    .sidebar.open{transform:translateX(0);}
+    .side-toggle{display:flex;align-items:center;justify-content:center;}
+    .content{margin-left:0;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-grid .stats-col{display:flex;gap:28px;flex-wrap:wrap;}
+    .stat-block{margin-bottom:0;}
+    .proj-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 28px;}
+  }
+  @media (max-width: 560px){
+    section{padding:86px 0 64px;}
+    #intro{padding-top:110px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .btn, .proj-card{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<a href="#intro" class="skip-link">Skip to content</a>
+
+<button class="side-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="side-avatar has-img">
+        <img class="fill-img" src="images/headshot.jpg" alt="Bryan Abuloc" width="600" height="600"
+             onerror="this.parentElement.classList.remove('has-img')"
+             onload="this.parentElement.classList.add('has-img')">
+        <div class="ph-fallback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5.5-5.5L9 17"/></svg>
+        </div>
+      </div>
+      <div class="side-name">Bryan Abuloc</div>
+      <div class="side-role label">Educator &amp; Curriculum Designer</div>
+
+      <nav class="side-nav">
+        <a href="#intro" class="side-link" data-section="intro">Intro</a>
+        <a href="#journey" class="side-link" data-section="journey">Journey</a>
+        <a href="#about" class="side-link" data-section="about">About</a>
+        <a href="#competencies" class="side-link" data-section="competencies">Skills</a>
+        <a href="#portfolio" class="side-link" data-section="portfolio">Projects</a>
+        <a href="#contact" class="side-link" data-section="contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="side-bottom">
+      <a href="files/resume.pdf" class="btn btn-outline" download>Résumé</a>
+      <div class="side-socials">
+        <a href="https://www.linkedin.com/in/bryanabuloc/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mrbryanabuloc@gmail.com">Email</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section id="intro" class="grid-texture">
+      <div class="wrap intro-inner">
+        <div class="intro-eyebrow label">Portfolio — Education &amp; Curriculum Design</div>
+        <h1>Dedicated Educator &amp; Multidisciplinary Instructional Designer</h1>
+        <p class="intro-sub">Bridging the gap between high school STEM, early childhood frameworks, and dynamic visual communication — built on a foundation in Physical Education and cross-cultural classroom experience.</p>
+        <div class="intro-ctas">
+          <a href="#portfolio" class="btn btn-primary">View My Projects</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap reveal">
+        <div class="section-tag label">Career Path</div>
+        <h2 class="section-title">A journey across classrooms</h2>
+        <p class="section-sub">From the gym to the science lab to curriculum design — each step built on the last.</p>
+        <div class="timeline">
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <span class="tl-tag label">MAPEH &amp; PE · 2013–2023</span>
+            <h3>MAPEH &amp; Physical Education Teacher</h3>
+            <p>Ten years teaching Music, Arts, Physical Education and Health at Jacinto P. Elpa National High School, where I built the classroom-management foundation I still rely on today — clear communication, engaging activities, and a supportive, student-centered environment.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <span class="tl-tag label">Science · Grades 9–12 · 2023–2025</span>
+            <h3>Science Teacher</h3>
+            <p>Stepped out of my comfort zone to teach geology, environmental science, physics, and chemistry — learning to connect complex concepts to real-life situations so students could internalize, not just memorize.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <span class="tl-tag label">STEM &amp; Literacy</span>
+            <h3>Curriculum &amp; Literacy Designer</h3>
+            <p>Channeled that experience into designing interactive STEM units and literacy programs that make abstract ideas concrete and classrooms more exploratory.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <span class="tl-tag label">Early Childhood</span>
+            <h3>Early Childhood Educator, The Nest</h3>
+            <p>Applied foundational early-childhood frameworks to support developmental milestones in younger learners.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <span class="tl-tag label">Tutoring &amp; Data</span>
+            <h3>Virtual Tutor &amp; Data Manager</h3>
+            <p>Provided one-on-one virtual instruction while managing educational data and reporting systems to keep programs accountable.</p>
+          </div>
+
+          <div class="tl-item future">
+            <span class="tl-dot"></span>
+            <span class="tl-tag label">Looking Ahead</span>
+            <h3>International Schools</h3>
+            <p>Now looking to widen this experience with international schools that value excellence, student well-being, innovation, and collaboration.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap reveal">
+        <div class="section-tag label">Background</div>
+        <h2 class="section-title">Teaching has been my life for over a decade</h2>
+        <div class="about-grid">
+          <div class="stats-col">
+            <div class="stat-block">
+              <strong>10 Years</strong>
+              <span class="label">MAPEH &amp; PE Instruction</span>
+            </div>
+            <div class="stat-block">
+              <strong>2 Years</strong>
+              <span class="label">High School Science</span>
+            </div>
+            <div class="stat-block">
+              <strong>K–12</strong>
+              <span class="label">Grade Levels Taught</span>
+            </div>
+            <div class="stat-block">
+              <strong>MA Ed.</strong>
+              <span class="label">Philippine Normal University</span>
+            </div>
+            <div class="stat-block">
+              <strong>PH &amp; USA</strong>
+              <span class="label">Classrooms Taught In</span>
+            </div>
+          </div>
+          <div class="about-copy">
+            <p>Teaching is not merely a profession — it has been my life for over a decade. I've never worked another job, and for a long time I felt trapped by that. But I've come to realize that in this time, I've been able to inspire students' curiosity, build their confidence, help them understand the world around them, and ultimately become lifelong learners. As a graduate of Philippine Normal University with a Bachelor's degree in Secondary Education, majoring in Physical Education, I was molded into a teacher who values student-centered learning and holistic education. My ten years of experience teaching MAPEH and Physical Education were put to the test when I stepped out of my comfort zone to teach science to students from 9th to 12th grade — guiding them through geology, environmental science, and the more complex concepts of physics and chemistry, far from what I was used to teaching. Connecting these concepts to real-life situations was one of the ways I helped my students not just understand but internalize what they were learning. They became more exploratory and learned to think critically to solve problems they'll apply in the real world.</p>
+            <p>Throughout my teaching career, I've worked with students from many different cultures. This experience has widened my understanding of how to meet my students' needs, whether I'm teaching science or Physical Education. In terms of classroom management, I've built strong rapport with my students through clear communication, engaging activities, a supportive environment, and collaboration. I make sure my classroom is always a place where students can become who they are, while being respected, challenged, and motivated to reach their full potential. At the end of the day, I measure my success by how much more involved students become in their learning and how willing they are to grow — both in understanding and in character.</p>
+            <p>As I continue in this profession, I'm looking forward to widening my experience with international schools around the world. Sharing my enthusiasm, adaptability, dedication, and curiosity with other teachers is also a chance to keep learning, as I look for schools that value excellence, student well-being, innovation, and collaboration. Ultimately, I'm determined to inspire students to excel academically, stay curious, become globally aware, and believe that they can make a positive impact on the world.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="competencies">
+      <div class="wrap reveal">
+        <div class="section-tag label">Core Competencies</div>
+        <h2 class="section-title">Seven disciplines, one classroom philosophy</h2>
+        <p class="section-sub">Each area below informs the others — the PE-honed classroom rapport carries into the science lab, and the data keeps every program accountable.</p>
+        <div class="comp-grid">
+          <div class="comp-card">
+            <span class="comp-tag label">STEM · Literacy</span>
+            <h3>High School STEM &amp; Literacy</h3>
+            <p>Designing interactive, rigorous science units and literacy programs that hold up to real classroom conditions.</p>
+          </div>
+          <div class="comp-card">
+            <span class="comp-tag label">Science 9–12</span>
+            <h3>High School Science Instruction</h3>
+            <p>Teaching geology, environmental science, physics, and chemistry — translating complex concepts into real-world understanding.</p>
+          </div>
+          <div class="comp-card">
+            <span class="comp-tag label">PE</span>
+            <h3>Physical Education &amp; Holistic Development</h3>
+            <p>Ten years teaching MAPEH and PE with a focus on student-centered, holistic growth — academic, physical, and personal.</p>
+          </div>
+          <div class="comp-card">
+            <span class="comp-tag label">ECE</span>
+            <h3>Early Childhood Frameworks</h3>
+            <p>Expertise in foundational development, early childhood milestones, and engaging young learners.</p>
+          </div>
+          <div class="comp-card">
+            <span class="comp-tag label">Culture</span>
+            <h3>Cross-Cultural Classroom Management</h3>
+            <p>Experience teaching students from many different cultures, with management built on communication, rapport, and collaboration.</p>
+          </div>
+          <div class="comp-card">
+            <span class="comp-tag label">Design</span>
+            <h3>Visual &amp; Graphic Design</h3>
+            <p>Transforming complex educational concepts into accessible, engaging visual formats.</p>
+          </div>
+          <div class="comp-card">
+            <span class="comp-tag label">Tutoring · Data</span>
+            <h3>Virtual Tutoring &amp; Data Management</h3>
+            <p>Providing precise data entry, project management, and targeted one-on-one virtual instruction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="wrap reveal">
+        <div class="section-tag label">Selected Work</div>
+        <h2 class="section-title">Portfolio &amp; projects</h2>
+        <p class="section-sub">Modules, visual design work, and data systems from across my classrooms.</p>
+        <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-thumb slider">
+            <div class="slide has-img active" data-index="0">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-1-1.jpg" alt="Interactive STEM Unit Design photo 1"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-1-1.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="1">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-1-2.jpg" alt="Interactive STEM Unit Design photo 2"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-1-2.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="2">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-1-3.jpg" alt="Interactive STEM Unit Design photo 3"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-1-3.jpg</strong></span>
+              </div>
+            </div>
+          <button type="button" class="slide-nav slide-prev" aria-label="Previous photo" onclick="slideStep(this,-1)">‹</button>
+          <button type="button" class="slide-nav slide-next" aria-label="Next photo" onclick="slideStep(this,1)">›</button>
+          <div class="slide-dots">
+            <button type="button" class="dot active" aria-label="Show photo 1" onclick="slideGoTo(this,0)"></button>
+            <button type="button" class="dot" aria-label="Show photo 2" onclick="slideGoTo(this,1)"></button>
+            <button type="button" class="dot" aria-label="Show photo 3" onclick="slideGoTo(this,2)"></button>
+          </div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag label">STEM</span>
+          <h3>Interactive STEM Unit Design</h3>
+          <p class="todo-note">Photos show you teaching and students building paper windmills. Name the unit and grade level, the concept it taught, and what students produced.</p>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-thumb slider">
+            <div class="slide has-img active" data-index="0">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-2-1.jpg" alt="Literacy Program Development photo 1"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-2-1.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="1">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-2-2.jpg" alt="Literacy Program Development photo 2"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-2-2.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="2">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-2-3.jpg" alt="Literacy Program Development photo 3"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-2-3.jpg</strong></span>
+              </div>
+            </div>
+          <button type="button" class="slide-nav slide-prev" aria-label="Previous photo" onclick="slideStep(this,-1)">‹</button>
+          <button type="button" class="slide-nav slide-next" aria-label="Next photo" onclick="slideStep(this,1)">›</button>
+          <div class="slide-dots">
+            <button type="button" class="dot active" aria-label="Show photo 1" onclick="slideGoTo(this,0)"></button>
+            <button type="button" class="dot" aria-label="Show photo 2" onclick="slideGoTo(this,1)"></button>
+            <button type="button" class="dot" aria-label="Show photo 3" onclick="slideGoTo(this,2)"></button>
+          </div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag label">Literacy</span>
+          <h3>Literacy Program Development</h3>
+          <p class="todo-note">See my note about these images before publishing. Then describe the brochure assignment: grade level, the research and writing skills it built, and how you assessed it.</p>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-thumb slider">
+            <div class="slide has-img active" data-index="0">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-3-1.jpg" alt="Early Childhood Curriculum Framework photo 1"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-3-1.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="1">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-3-2.jpg" alt="Early Childhood Curriculum Framework photo 2"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-3-2.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="2">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-3-3.jpg" alt="Early Childhood Curriculum Framework photo 3"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-3-3.jpg</strong></span>
+              </div>
+            </div>
+          <button type="button" class="slide-nav slide-prev" aria-label="Previous photo" onclick="slideStep(this,-1)">‹</button>
+          <button type="button" class="slide-nav slide-next" aria-label="Next photo" onclick="slideStep(this,1)">›</button>
+          <div class="slide-dots">
+            <button type="button" class="dot active" aria-label="Show photo 1" onclick="slideGoTo(this,0)"></button>
+            <button type="button" class="dot" aria-label="Show photo 2" onclick="slideGoTo(this,1)"></button>
+            <button type="button" class="dot" aria-label="Show photo 3" onclick="slideGoTo(this,2)"></button>
+          </div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag label">ECE</span>
+          <h3>Early Childhood Curriculum Framework</h3>
+          <p class="todo-note">Photos show the "Penguins" monthly plan (kindness, music study, Spanish vocabulary). Name the age range, the framework you followed, and the milestones it targets.</p>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-thumb slider">
+            <div class="slide has-img active" data-index="0">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-4-1.jpg" alt="Visual &amp; Graphic Design Sample photo 1"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-4-1.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="1">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-4-2.jpg" alt="Visual &amp; Graphic Design Sample photo 2"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-4-2.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="2">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-4-3.jpg" alt="Visual &amp; Graphic Design Sample photo 3"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-4-3.jpg</strong></span>
+              </div>
+            </div>
+          <button type="button" class="slide-nav slide-prev" aria-label="Previous photo" onclick="slideStep(this,-1)">‹</button>
+          <button type="button" class="slide-nav slide-next" aria-label="Next photo" onclick="slideStep(this,1)">›</button>
+          <div class="slide-dots">
+            <button type="button" class="dot active" aria-label="Show photo 1" onclick="slideGoTo(this,0)"></button>
+            <button type="button" class="dot" aria-label="Show photo 2" onclick="slideGoTo(this,1)"></button>
+            <button type="button" class="dot" aria-label="Show photo 3" onclick="slideGoTo(this,2)"></button>
+          </div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag label">Design</span>
+          <h3>Visual &amp; Graphic Design Sample</h3>
+          <p class="todo-note">Photos show your own photography with typographic overlays. Say what these were made for and which tools you used.</p>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-thumb slider">
+            <div class="slide has-img active" data-index="0">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-5-1.jpg" alt="Virtual Tutoring Program Design photo 1"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-5-1.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="1">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-5-2.jpg" alt="Virtual Tutoring Program Design photo 2"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-5-2.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="2">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-5-3.jpg" alt="Virtual Tutoring Program Design photo 3"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-5-3.jpg</strong></span>
+              </div>
+            </div>
+          <button type="button" class="slide-nav slide-prev" aria-label="Previous photo" onclick="slideStep(this,-1)">‹</button>
+          <button type="button" class="slide-nav slide-next" aria-label="Next photo" onclick="slideStep(this,1)">›</button>
+          <div class="slide-dots">
+            <button type="button" class="dot active" aria-label="Show photo 1" onclick="slideGoTo(this,0)"></button>
+            <button type="button" class="dot" aria-label="Show photo 2" onclick="slideGoTo(this,1)"></button>
+            <button type="button" class="dot" aria-label="Show photo 3" onclick="slideGoTo(this,2)"></button>
+          </div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag label">Tutoring</span>
+          <h3>Virtual Tutoring Program Design</h3>
+          <p class="todo-note">Photos show an Earth Science tutoring dashboard. Name the platform, the subjects you tutor, your session structure, and how you track progress.</p>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-thumb slider">
+            <div class="slide has-img active" data-index="0">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-6-1.jpg" alt="Educational Data Management System photo 1"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-6-1.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="1">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-6-2.jpg" alt="Educational Data Management System photo 2"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-6-2.jpg</strong></span>
+              </div>
+            </div>
+            <div class="slide has-img" data-index="2">
+              <img class="fill-img" loading="lazy" decoding="async" src="images/project-6-3.jpg" alt="Educational Data Management System photo 3"
+                   onerror="this.parentElement.classList.remove('has-img')"
+                   onload="this.parentElement.classList.add('has-img')">
+              <div class="ph-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span class="label">Name it<br><strong>project-6-3.jpg</strong></span>
+              </div>
+            </div>
+          <button type="button" class="slide-nav slide-prev" aria-label="Previous photo" onclick="slideStep(this,-1)">‹</button>
+          <button type="button" class="slide-nav slide-next" aria-label="Next photo" onclick="slideStep(this,1)">›</button>
+          <div class="slide-dots">
+            <button type="button" class="dot active" aria-label="Show photo 1" onclick="slideGoTo(this,0)"></button>
+            <button type="button" class="dot" aria-label="Show photo 2" onclick="slideGoTo(this,1)"></button>
+            <button type="button" class="dot" aria-label="Show photo 3" onclick="slideGoTo(this,2)"></button>
+          </div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag label">Data</span>
+          <h3>Educational Data Management System</h3>
+          <p class="todo-note">Photos show a habit tracker journal you designed. Say who it was for, what it tracked, and how you used the data with students or families.</p>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap reveal">
+        <div class="section-tag label">Get in Touch</div>
+        <h2 class="section-title">Let's talk about your students, your curriculum, or your next project</h2>
+        <form id="contact-form">
+          <input type="hidden" name="access_key" value="5a7ab527-b7e5-4f20-8ea1-525a8f7b1965">
+          <input type="hidden" name="subject" value="New message from your portfolio site">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Send Message</button>
+          <p id="sent-note"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <div>© 2026 · Bryan Abuloc — Educator &amp; Curriculum Designer</div>
+      <div>Built for teaching, tutoring, and design work</div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // reveal-on-scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealIo.observe(el));
+
+  // active sidebar link on scroll
+  const sections = document.querySelectorAll('main section[id]');
+  const sideLinks = document.querySelectorAll('.side-link');
+  const navIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sideLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector('.side-link[data-section="' + entry.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.35, rootMargin: '-10% 0px -40% 0px' });
+  sections.forEach(s => navIo.observe(s));
+
+  // contact form — sends via Web3Forms
+  const form = document.getElementById('contact-form');
+  const note = document.getElementById('sent-note');
+  const submitBtn = document.getElementById('submit-btn');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const key = form.querySelector('[name="access_key"]').value;
+    if (!key || key.indexOf('PASTE-YOUR') === 0) {
+      note.style.display = 'block';
+      note.style.color = 'var(--gold-soft)';
+      note.textContent = 'Form not connected yet — add your Web3Forms access key in the code to start receiving messages.';
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const result = await res.json();
+      note.style.display = 'block';
+      if (result.success) {
+        note.style.color = 'var(--gold-soft)';
+        note.textContent = 'Message sent — thanks for reaching out, I\'ll get back to you soon.';
+        form.reset();
+      } else {
+        note.style.color = '#d98c8c';
+        note.textContent = 'Something went wrong sending that. Please try again or email directly.';
+      }
+    } catch (err) {
+      note.style.display = 'block';
+      note.style.color = '#d98c8c';
+      note.textContent = 'Network error — please try again or email directly.';
+    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message';
+  });
+
+  // sidebar toggle (mobile)
+  const sidebar = document.getElementById('sidebar');
+  const sideToggle = document.querySelector('.side-toggle');
+  sideToggle.addEventListener('click', () => {
+    const open = sidebar.classList.toggle('open');
+    sideToggle.setAttribute('aria-expanded', String(open));
+  });
+  sideLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      sideToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // per-project photo sliders
+  function slideSetActive(slider, index){
+    const slides = slider.querySelectorAll('.slide');
+    const dots = slider.querySelectorAll('.dot');
+    const total = slides.length;
+    const wrapped = ((index % total) + total) % total;
+    slides.forEach((s, i) => s.classList.toggle('active', i === wrapped));
+    dots.forEach((d, i) => d.classList.toggle('active', i === wrapped));
+    slider.dataset.current = wrapped;
+  }
+  function slideStep(btn, dir){
+    const slider = btn.closest('.proj-thumb');
+    const current = parseInt(slider.dataset.current || '0', 10);
+    slideSetActive(slider, current + dir);
+  }
+  function slideGoTo(dot, index){
+    const slider = dot.closest('.proj-thumb');
+    slideSetActive(slider, index);
+  }
+  document.querySelectorAll('.proj-thumb.slider').forEach(slider => {
+    let startX = 0;
+    slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) {
+        const current = parseInt(slider.dataset.current || '0', 10);
+        slideSetActive(slider, current + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  });
+</script>
+
+</body>
+</html>
